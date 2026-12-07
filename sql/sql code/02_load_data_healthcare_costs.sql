@@ -12,9 +12,16 @@ TRUNCATE TABLE insurance;
 /* IMPORTANT:
    This script is meant to be run AFTER logging into MySQL with:
    mysql --local-infile=1 -u root -p
+
+   File path: the path below is relative to the folder you start the
+   mysql client from. Open your terminal in the repository root (the
+   folder that contains data/ and sql/) before running mysql. If you
+   start it elsewhere, replace the path with the full path to
+   data/insurance.csv on your machine, using forward slashes
+   (for example 'C:/Users/you/Projects/<repo-folder>/data/insurance.csv').
 */
 
-LOAD DATA LOCAL INFILE '/Users/mohamaaaddd_/Desktop/Anything Code/Healthcare-Cost-Drivers-SQL-Tableau-Kaggle-data-/data/insurance.csv'
+LOAD DATA LOCAL INFILE 'data/insurance.csv'
 INTO TABLE insurance
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
